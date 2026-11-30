@@ -3,25 +3,25 @@
 cask "envctl" do
   on_macos do
     on_arm do
-      version "0.7.2"
-      sha256 "c06193b2eba9c5fd2696a4e989376f45a9568176a95b86cbf1ee0acff3417e0b"
+      version "0.8.1"
+      sha256 "c03dcdfa757d3dc2dbead698643218122a432c81ba0933fd749f5071c91b2e67"
       url "https://github.com/kjanat/envctl/releases/download/v#{version}/envctl-darwin-arm64"
     end
     on_intel do
-      version "0.7.2"
-      sha256 "70aa44246d127de9da57d893c65a64e56c251eec7816891597cc742f449938e2"
+      version "0.8.1"
+      sha256 "593e06468bb7a3bc76ca3f31b8f10861f9ca26313f77c031e10787cbe9b7c22a"
       url "https://github.com/kjanat/envctl/releases/download/v#{version}/envctl-darwin-amd64"
     end
   end
   on_linux do
     on_arm do
-      version "0.7.2"
-      sha256 "e5c2c3774fb710a16ac437b113cd860f12c868f1d59089679f26248bd111ce13"
+      version "0.8.1"
+      sha256 "8e38933d793a8cdb9034be8b0d7af4d6ce28f2a31b860a1fe5bad3431aa62e77"
       url "https://github.com/kjanat/envctl/releases/download/v#{version}/envctl-linux-arm64"
     end
     on_intel do
-      version "0.7.2"
-      sha256 "e6d64fa8dd97c81dfc5f0fd732321abe45ac77b889bf9909c8c2eab8e6b848a0"
+      version "0.8.1"
+      sha256 "4dbd3dda477505a6d8e4416b53753c3d9eea55a3d147e0ac0b075c30ea4a40af"
       url "https://github.com/kjanat/envctl/releases/download/v#{version}/envctl-linux-amd64"
     end
   end
