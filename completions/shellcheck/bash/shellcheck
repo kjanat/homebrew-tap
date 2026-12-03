@@ -1,4 +1,4 @@
-# ShellCheck 0.11.0 completion. Source this file; do not execute it.
+# ShellCheck 0.12.0 completion. Source this file; do not execute it.
 # Requires Bash 3.2+; does not require the bash-completion package.
 # vim: set ft=bash:
 

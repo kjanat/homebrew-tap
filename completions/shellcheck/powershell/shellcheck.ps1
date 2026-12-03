@@ -1,5 +1,5 @@
 #requires -Version 7.0
-# ShellCheck 0.11.0. Dot-source this file from $PROFILE.
+# ShellCheck 0.12.0. Dot-source this file from $PROFILE.
 # No completion engine, module, Unix shell, or awk dependency.
 
 & {
