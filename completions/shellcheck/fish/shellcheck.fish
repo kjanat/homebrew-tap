@@ -1,4 +1,4 @@
-# ShellCheck 0.11.0. Place in ~/.config/fish/completions/shellcheck.fish.
+# ShellCheck 0.12.0. Place in ~/.config/fish/completions/shellcheck.fish.
 # Replaces any previously loaded definition for the same command.
 complete -c shellcheck -e
 
