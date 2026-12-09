@@ -8,10 +8,10 @@
 		@{ Short = '-C'; Long = '--color'; Kind = 'optional'; Values = @('auto', 'always', 'never'); Description = 'Use color' }
 		@{ Short = '-i'; Long = '--include'; Kind = 'free'; Description = 'Comma-separated warning codes to include, e.g. SC2086,SC2046' }
 		@{ Short = '-e'; Long = '--exclude'; Kind = 'free'; Description = 'Comma-separated warning codes to exclude, e.g. SC2086,SC2046' }
-		@{ Short = ''; Long = '--extended-analysis'; Kind = 'enum'; Values = @('true', 'false'); Description = 'Enable or disable dataflow analysis' }
+		@{ Short = ''; Long = '--extended-analysis'; Kind = 'enum'; Values = @('full', 'local', 'none', 'true', 'false'); Description = 'Set dataflow analysis mode' }
 		@{ Short = '-f'; Long = '--format'; Kind = 'enum'; Values = @('checkstyle', 'diff', 'gcc', 'json', 'json1', 'quiet', 'tty'); Description = 'Select output format' }
 		@{ Short = ''; Long = '--list-optional'; Kind = 'switch'; Description = 'List checks disabled by default' }
-		@{ Short = ''; Long = '--norc'; Kind = 'switch'; Description = 'Do not search for .shellcheckrc files' }
+		@{ Short = ''; Long = '--norc'; Kind = 'switch'; Description = 'Do not search for .shellcheckrc or .editorconfig files' }
 		@{ Short = ''; Long = '--rcfile'; Kind = 'file'; Description = 'Use the specified configuration file' }
 		@{ Short = '-o'; Long = '--enable'; Kind = 'checks'; Description = 'Enable comma-separated optional checks or all' }
 		@{ Short = '-P'; Long = '--source-path'; Kind = 'directories'; Description = 'Search paths for sourced files, or SCRIPTDIR' }
@@ -21,6 +21,7 @@
 		@{ Short = '-W'; Long = '--wiki-link-count'; Kind = 'free'; Description = 'Number of wiki links' }
 		@{ Short = '-x'; Long = '--external-sources'; Kind = 'switch'; Description = 'Allow sourcing files outside the input files' }
 		@{ Short = ''; Long = '--help'; Kind = 'switch'; Description = 'Show usage information' }
+		@{ Short = ''; Long = '--files-from'; Kind = 'file'; Description = 'Read the input file list from FILE or stdin' }
 	)
 	# Ordinary PowerShell hashtables ignore case. -s and -S are different flags.
 	$flags = [System.Collections.Generic.Dictionary[string, object]]::new([System.StringComparer]::Ordinal)
@@ -233,8 +234,8 @@
 				}
 			}
 		}
-		if ($kind -ceq 'positional' -and '-'.StartsWith($word, [System.StringComparison]::Ordinal)) {
-			$results.Add([System.Management.Automation.CompletionResult]::new('-', '-', 'ParameterValue', 'Read from standard input'))
+		if (($kind -ceq 'positional' -or $definition.Long -ceq '--files-from') -and '-'.StartsWith($value, [System.StringComparison]::Ordinal)) {
+			$results.Add([System.Management.Automation.CompletionResult]::new(($prefix + '-'), '-', 'ParameterValue', 'Read from standard input'))
 		}
 		if ($results.Count -eq 0) {
 			# Suppress default filename fallback in numeric/check-code contexts.

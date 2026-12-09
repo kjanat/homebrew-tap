@@ -80,7 +80,7 @@ _shellcheck_complete() {
         if [[ -n ${option} ]]; then option=; continue; fi
         case ${word} in
             --) ended=1; break ;;
-            --include|--exclude|--extended-analysis|--format|--rcfile|--enable|--source-path|--shell|--severity|--wiki-link-count)
+            --include|--exclude|--extended-analysis|--format|--rcfile|--files-from|--enable|--source-path|--shell|--severity|--wiki-link-count)
                 option=${word} ;;
             --*) ;;
             -?*)
@@ -128,7 +128,7 @@ _shellcheck_complete() {
 
     case ${option} in
         -C|--color) choices=(auto always never) ;;
-        --extended-analysis) choices=(true false) ;;
+        --extended-analysis) choices=(full local none true false) ;;
         -f|--format) choices=(checkstyle diff gcc json json1 quiet tty) ;;
         -s|--shell) choices=(sh bash dash ksh busybox) ;;
         -S|--severity) choices=(error warning info style) ;;
@@ -144,6 +144,10 @@ _shellcheck_complete() {
             [[ SCRIPTDIR == "${value}"* ]] && _shellcheck_emit "${prefix}${head}SCRIPTDIR"
             if type compopt &>/dev/null; then compopt -o nospace 2>/dev/null || :; fi
             return 0 ;;
+        --files-from)
+            _shellcheck_files -f "${value}" "${prefix}"
+            [[ - == "${value}"* ]] && _shellcheck_emit "${prefix}-"
+            return 0 ;;
         --rcfile) _shellcheck_files -f "${value}" "${prefix}"; return 0 ;;
         -i|--include|-e|--exclude|-W|--wiki-link-count)
             # Free-form values: do not invent a partial warning-code catalogue.
@@ -154,7 +158,7 @@ _shellcheck_complete() {
                     -i --include -e --exclude --extended-analysis -f --format
                     --list-optional --norc --rcfile -o --enable -P --source-path
                     -s --shell -S --severity -V --version -W --wiki-link-count
-                    -x --external-sources --help -- -)
+                    -x --external-sources --help --files-from -- -)
             else
                 _shellcheck_files -f "${cur}" ''
                 [[ -z ${cur} ]] && _shellcheck_emit -

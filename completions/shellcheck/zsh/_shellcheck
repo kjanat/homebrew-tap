@@ -37,10 +37,10 @@ _arguments -s -S \
     '--color=-[Use color]::color:(auto always never)' \
     '*'{-i+,--include=}'[Consider only specified warnings]:comma-separated warning codes (e.g. SC2086,SC2046): ' \
     '*'{-e+,--exclude=}'[Exclude specified warnings]:comma-separated warning codes (e.g. SC2086,SC2046): ' \
-    '--extended-analysis=[Enable or disable dataflow analysis]:boolean:(true false)' \
+    '--extended-analysis=[Set dataflow analysis mode]:mode:(full local none true false)' \
     '(-f --format)'{-f+,--format=}'[Select output format]:format:(checkstyle diff gcc json json1 quiet tty)' \
     '--list-optional[List checks disabled by default]' \
-    '--norc[Do not search for .shellcheckrc files]' \
+    '--norc[Do not search for .shellcheckrc or .editorconfig files]' \
     '--rcfile=[Use the specified configuration file]:configuration file:_files' \
     '*'{-o+,--enable=}'[Enable optional checks]:optional checks:_shellcheck_optional_checks' \
     '*'{-P+,--source-path=}'[Set search paths for sourced files]:source paths:_shellcheck_source_paths' \
@@ -50,4 +50,5 @@ _arguments -s -S \
     '(-W --wiki-link-count)'{-W+,--wiki-link-count=}'[Set number of wiki links]:number of wiki links: ' \
     '(-x --external-sources)'{-x,--external-sources}'[Allow sourcing files outside the input files]' \
     '--help[Show usage information]' \
+    '*--files-from=[Read the input file list from FILE or stdin]:file list:_shellcheck_input_files' \
     '*:input file:_shellcheck_input_files'
