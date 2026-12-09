@@ -4,8 +4,9 @@ on:
     branches: [master]
     paths: &Paths [
       Casks/**,
+      .github/cask-releases.json,
       completions/shellcheck/**,
-      manpages/envctl/**,
+      manpages/**,
       renovate.json,
       .github/scripts/check-shellcheck.ts,
       .github/scripts/check-release-casks.ts,
@@ -19,8 +20,7 @@ on:
     inputs:
       cask:
         description: Cask to check
-        type: choice
-        options: [all, envctl]
+        type: string
         default: all
 permissions: { contents: read }
 jobs:

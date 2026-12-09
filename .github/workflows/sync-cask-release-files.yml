@@ -1,12 +1,12 @@
-name: Sync envctl manual
+name: Sync cask release files
 on:
   pull_request_target:
     branches: [master]
     types: [opened, reopened, synchronize]
-    paths: [Casks/envctl.rb]
+    paths: [Casks/**]
 permissions: {}
 concurrency:
-  group: envctl-manual-${{ github.event.pull_request.number }}
+  group: cask-release-files-${{ github.event.pull_request.number }}
 
 jobs:
   sync:
@@ -14,42 +14,53 @@ jobs:
       github.repository == 'kjanat/homebrew-tap' &&
       github.event.pull_request.user.login == 'renovate[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'renovate/envctl-cask'
+      startsWith(github.head_ref, 'renovate/') && endsWith(github.head_ref, '-cask')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: { contents: write, actions: write }
     env:
       GH_TOKEN: ${{ github.token }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       HEAD_REF: ${{ github.head_ref }}
     steps:
-      - name: Commit the manual and license from the matching tag
+      - name: Sync vendored files from the matching release tag
         run: |
           set -euo pipefail
           content() {
             gh api "repos/$1/contents/$2" --method GET -f "ref=$3" |
               jq -er 'select(.type == "file" and .encoding == "base64") | .content | gsub("\n"; "") | select(length > 0)'
           }
-          cask="$(content "$GITHUB_REPOSITORY" Casks/envctl.rb "$HEAD_SHA" | base64 -d)"
-          mapfile -t versions < <(sed -nE 's/^[[:space:]]+version "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' <<< "$cask")
+          cask="${HEAD_REF#renovate/}"
+          cask="${cask%-cask}"
+          [[ "$cask" =~ ^[a-z0-9][a-z0-9-]*$ ]] || exit 0
+          release="$(content "$GITHUB_REPOSITORY" .github/cask-releases.json "$BASE_SHA" | base64 -d |
+            jq -c --arg cask "$cask" '.defaultTargets as $default | .releases[] |
+              select(.name == $cask and (.vendored | length > 0)) | .targets //= $default')"
+          [[ -n "$release" ]] || exit 0
+
+          source="$(content "$GITHUB_REPOSITORY" "Casks/$cask.rb" "$HEAD_SHA" | base64 -d)"
+          mapfile -t versions < <(sed -nE 's/^[[:space:]]+version "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' <<< "$source")
           version="${versions[0]:-}"
-          [[ "${#versions[@]}" = 4 && "${versions[*]}" = "$version $version $version $version" ]]
+          [[ -n "$version" && "${#versions[@]}" = "$(jq '.targets | length' <<< "$release")" ]]
+          for candidate in "${versions[@]}"; do [[ "$candidate" = "$version" ]]; done
+          repo="kjanat/$(jq -r '.repository' <<< "$release")"
+          tag="$(jq -r '.tagPrefix' <<< "$release")$version"
 
           additions='[]'
-          for path in man/envctl.1 LICENSE; do
-            dest="manpages/envctl/${path##*/}"
-            upstream="$(content kjanat/envctl "$path" "v$version")"
+          while IFS=$'\t' read -r dest path; do
+            upstream="$(content "$repo" "$path" "$tag")"
             [[ "$upstream" != "$(content "$GITHUB_REPOSITORY" "$dest" "$HEAD_SHA")" ]] || continue
             additions="$(jq -c --arg path "$dest" --arg contents "$upstream" '. += [{ $path, $contents }]' <<< "$additions")"
-          done
+          done < <(jq -r '.vendored[] | [.local, .upstream] | @tsv' <<< "$release")
           [[ "$additions" != '[]' ]] || exit 0
 
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_REF" --arg head "$HEAD_SHA" \
-            --arg message "Sync envctl $version manual and license" --argjson additions "$additions" \
+            --arg message "Sync $cask $version release files" --argjson additions "$additions" \
             '{query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
               variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: $branch},
                 expectedHeadOid: $head, message: {headline: $message}, fileChanges: {$additions}}}}' |
             gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid'
 
           # A commit made with GITHUB_TOKEN does not start the normal PR checks.
-          gh workflow run casks.yml --repo "$GITHUB_REPOSITORY" --ref "$HEAD_REF" -f cask=envctl
+          gh workflow run casks.yml --repo "$GITHUB_REPOSITORY" --ref "$HEAD_REF" -f "cask=$cask"
