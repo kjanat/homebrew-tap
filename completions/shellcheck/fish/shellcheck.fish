@@ -1,4 +1,4 @@
-# ShellCheck 0.11.0. Place in ~/.config/fish/completions/shellcheck.fish.
+# ShellCheck 0.12.0. Place in ~/.config/fish/completions/shellcheck.fish.
 # Replaces any previously loaded definition for the same command.
 complete -c shellcheck -e
 
@@ -56,10 +56,10 @@ complete -c shellcheck -s a -l check-sourced -d 'Include warnings from sourced f
 complete -c shellcheck -s C -l color -f -a 'auto always never' -d 'Use color'
 complete -c shellcheck -s i -l include -x -d 'Comma-separated warning codes to include'
 complete -c shellcheck -s e -l exclude -x -d 'Comma-separated warning codes to exclude'
-complete -c shellcheck -l extended-analysis -x -a 'true false' -d 'Enable or disable dataflow analysis'
+complete -c shellcheck -l extended-analysis -x -a 'full local none true false' -d 'Set dataflow analysis mode'
 complete -c shellcheck -s f -l format -x -a 'checkstyle diff gcc json json1 quiet tty' -d 'Select output format'
 complete -c shellcheck -l list-optional -d 'List checks disabled by default'
-complete -c shellcheck -l norc -d 'Do not search for .shellcheckrc files'
+complete -c shellcheck -l norc -d 'Do not search for .shellcheckrc or .editorconfig files'
 complete -c shellcheck -l rcfile -r -F -d 'Use the specified configuration file'
 complete -c shellcheck -s o -l enable -x -a '(__shellcheck_enable_values)' -d 'Enable optional checks or all'
 complete -c shellcheck -s P -l source-path -x -a '(__shellcheck_source_paths)' -d 'Search directories for sourced files'
@@ -69,4 +69,5 @@ complete -c shellcheck -s V -l version -d 'Print version information'
 complete -c shellcheck -s W -l wiki-link-count -x -d 'Number of wiki links'
 complete -c shellcheck -s x -l external-sources -d 'Allow sourcing files outside the input files'
 complete -c shellcheck -l help -d 'Show usage information'
+complete -c shellcheck -l files-from -r -F -a '-' -d 'Read the input file list from FILE or stdin'
 complete -c shellcheck -a '-' -d 'Read from standard input'

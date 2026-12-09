@@ -87,6 +87,7 @@ if (( ${{#COMPREPLY[@]}} )); then printf '%s\\0' "${{COMPREPLY[@]}}"; fi
             "wiki-link-count",
             "external-sources",
             "help",
+            "files-from",
         ]
         for flag in expected:
             with self.subTest(flag=flag):
@@ -122,8 +123,14 @@ if (( ${{#COMPREPLY[@]}} )); then printf '%s\\0' "${{COMPREPLY[@]}}"; fi
                 )
                 self.assertEqual(self.complete("-ax" + short[1:], prefix), matches)
 
-    def test_boolean(self):
-        self.assertEqual(self.complete("--extended-analysis", ""), ["true", "false"])
+    def test_analysis_modes(self):
+        self.assertEqual(
+            self.complete("--extended-analysis", ""),
+            ["full", "local", "none", "true", "false"],
+        )
+        self.assertEqual(
+            self.complete("--extended-analysis=lo"), ["--extended-analysis=local"]
+        )
         self.assertEqual(
             self.complete("--extended-analysis=fa"), ["--extended-analysis=false"]
         )
@@ -187,6 +194,14 @@ if (( ${{#COMPREPLY[@]}} )); then printf '%s\\0' "${{COMPREPLY[@]}}"; fi
             ["--source-path=SCRIPTDIR:src/nested/"],
         )
         self.assertEqual(self.complete("-Psrc/n"), ["-Psrc/nested/"])
+
+    def test_files_from(self):
+        self.assertEqual(self.complete("--files-from", "script w"), ["script with spaces"])
+        self.assertEqual(self.complete("--files-from=alpha"), ["--files-from=alpha"])
+        self.assertEqual(self.complete("--files-from", "=", "al"), ["alpha"])
+        self.assertIn("-", self.complete("--files-from", ""))
+        self.assertIn("--files-from=-", self.complete("--files-from=-"))
+        self.assertEqual(self.complete("--files-from", "alpha", "--files"), ["--files-from"])
 
     def test_files(self):
         self.assertIn("script", self.complete("scr"))
