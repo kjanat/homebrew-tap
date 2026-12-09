@@ -1,44 +1,12 @@
 import { arg, cli, CLIError, command } from 'jsr:@kjanat/dreamcli@^5.7.0';
+import manifest from '../cask-releases.json' with { type: 'json' };
 
-const packages = [
-	{
-		name: 'fsql',
-		repository: 'fsql',
-		tagPrefix: 'v',
-		assetTemplate: 'fsql-{target}',
-		targets: ['aarch64-apple-darwin', 'x86_64-apple-darwin', 'aarch64-unknown-linux-gnu', 'x86_64-unknown-linux-gnu'],
-	},
-	{ name: 'runner', repository: 'runner', tagPrefix: 'v', assetTemplate: 'runner-v{version}-{target}.tar.gz' },
-	{ name: 'svg', repository: 'svg', tagPrefix: 'v', assetTemplate: 'svg-v{version}-{target}.tar.gz' },
-	{
-		name: 'rshellcheck',
-		repository: 'shellcheck-rs',
-		tagPrefix: 'rshellcheck-v',
-		assetTemplate: 'rshellcheck-{version}-{target}.tar.gz',
-	},
-	{
-		name: 'envctl',
-		repository: 'envctl',
-		tagPrefix: 'v',
-		assetTemplate: 'envctl-{target}',
-		targets: ['darwin-arm64', 'darwin-amd64', 'linux-arm64', 'linux-amd64'],
-		vendored: [
-			{ local: 'manpages/envctl/envctl.1', upstream: 'man/envctl.1' },
-			{ local: 'manpages/envctl/LICENSE', upstream: 'LICENSE' },
-		],
-	},
-] as const;
-const rustTargets = [
-	'aarch64-apple-darwin',
-	'x86_64-apple-darwin',
-	'aarch64-unknown-linux-musl',
-	'x86_64-unknown-linux-musl',
-];
+const { defaultTargets, releases: packages } = manifest;
 
 type ReleasePackage = (typeof packages)[number];
 
 function readAssets(pkg: ReleasePackage, source: string) {
-	const targets = 'targets' in pkg ? pkg.targets : rustTargets;
+	const targets = pkg.targets ?? defaultTargets;
 	const pattern = /version "([0-9]+\.[0-9]+\.[0-9]+)"\r?\n\s+sha256 "([a-f0-9]{64})"\r?\n\s+url "([^"]+)"/g;
 	const assets = Array.from(source.matchAll(pattern), ([, version, digest, template]) => ({
 		version,
@@ -95,7 +63,7 @@ async function verifyCask(pkg: ReleasePackage) {
 		return url.slice(url.lastIndexOf('/') + 1);
 	}));
 
-	for (const { local, upstream } of 'vendored' in pkg ? pkg.vendored : []) {
+	for (const { local, upstream } of pkg.vendored ?? []) {
 		const url = `https://raw.githubusercontent.com/kjanat/${pkg.repository}/${tag}/${upstream}`;
 		const response = await download(url);
 		const expected = (await response.text()).replaceAll('\r\n', '\n');

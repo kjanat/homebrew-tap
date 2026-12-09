@@ -4,8 +4,9 @@ on:
     branches: [master]
     paths: &Paths [
       Casks/**,
+      .github/cask-releases.json,
       completions/shellcheck/**,
-      manpages/envctl/**,
+      manpages/**,
       renovate.json,
       .github/scripts/check-shellcheck.ts,
       .github/scripts/check-release-casks.ts,
@@ -16,6 +17,11 @@ on:
   pull_request:
     paths: *Paths
   workflow_dispatch:
+    inputs:
+      cask:
+        description: Cask to check
+        type: string
+        default: all
 permissions: { contents: read }
 jobs:
   lint:

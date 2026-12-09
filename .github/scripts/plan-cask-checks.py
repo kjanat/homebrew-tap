@@ -4,8 +4,10 @@ import subprocess
 from pathlib import Path
 
 MACOS_RUNNERS = ("macos-26", "macos-26-intel")
-RELEASE_CHECKS = {"envctl", "fsql", "rshellcheck", "runner", "svg"}
+RELEASES = json.loads((Path(__file__).resolve().parents[1] / "cask-releases.json").read_text())["releases"]
+RELEASE_CHECKS = {release["name"] for release in RELEASES}
 SHARED_FILES = {
+    ".github/cask-releases.json",
     ".github/scripts/check-cask-install.sh",
     ".github/scripts/plan-cask-checks.py",
     ".github/workflows/casks.yml",
@@ -38,12 +40,13 @@ def make_plan(casks, paths):
         integrity = casks & (RELEASE_CHECKS | {"shellcheck"})
     else:
         selected = {cask for cask in casks if f"Casks/{cask}.rb" in paths}
-        for cask, prefix in (
-            ("shellcheck", "completions/shellcheck/"),
-            ("envctl", "manpages/envctl/"),
-        ):
-            if cask in casks and any(path.startswith(prefix) for path in paths):
-                selected.add(cask)
+        if "shellcheck" in casks and any(path.startswith("completions/shellcheck/") for path in paths):
+            selected.add("shellcheck")
+        selected |= {
+            release["name"]
+            for release in RELEASES
+            if release["name"] in casks and any(file["local"] in paths for file in release.get("vendored", []))
+        }
         integrity = selected & (RELEASE_CHECKS | {"shellcheck"})
         if ".github/scripts/check-shellcheck.ts" in paths:
             integrity |= casks & {"shellcheck"}
@@ -66,8 +69,16 @@ def make_plan(casks, paths):
 
 if __name__ == "__main__":
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-    paths = changed_paths(os.environ["GITHUB_EVENT_NAME"], event)
-    plan = make_plan({path.stem for path in Path("Casks").glob("*.rb")}, paths)
+    event_name = os.environ["GITHUB_EVENT_NAME"]
+    paths = changed_paths(event_name, event)
+    casks = {path.stem for path in Path("Casks").glob("*.rb")}
+    if event_name == "workflow_dispatch":
+        cask = event.get("inputs", {}).get("cask", "all")
+        if cask != "all":
+            if cask not in casks:
+                raise SystemExit(f"Unknown cask: {cask}")
+            paths = {f"Casks/{cask}.rb"}
+    plan = make_plan(casks, paths)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
         for name, matrix in plan.items():
             print(f"{name}={json.dumps(matrix, separators=(',', ':'))}", file=output)
