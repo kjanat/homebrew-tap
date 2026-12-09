@@ -28,39 +28,39 @@ jobs:
         run: |
           set -euo pipefail
           content() {
-            gh api "repos/$1/contents/$2" --method GET -f "ref=$3" |
+            gh api "repos/${1}/contents/${2}" --method GET -f "ref=${3}" |
               jq -er 'select(.type == "file" and .encoding == "base64") | .content | gsub("\n"; "") | select(length > 0)'
           }
           cask="${HEAD_REF#renovate/}"
           cask="${cask%-cask}"
-          [[ "$cask" =~ ^[a-z0-9][a-z0-9-]*$ ]] || exit 0
-          release="$(content "$GITHUB_REPOSITORY" .github/cask-releases.json "$BASE_SHA" | base64 -d |
-            jq -c --arg cask "$cask" '.defaultTargets as $default | .releases[] |
+          [[ "${cask}" =~ ^[a-z0-9][a-z0-9-]*$ ]] || exit 0
+          release="$(content "${GITHUB_REPOSITORY}" .github/cask-releases.json "${BASE_SHA}" | base64 -d |
+            jq -c --arg cask "${cask}" '.defaultTargets as $default | .releases[] |
               select(.name == $cask and (.vendored | length > 0)) | .targets //= $default')"
-          [[ -n "$release" ]] || exit 0
+          [[ -n "${release}" ]] || exit 0
 
-          source="$(content "$GITHUB_REPOSITORY" "Casks/$cask.rb" "$HEAD_SHA" | base64 -d)"
-          mapfile -t versions < <(sed -nE 's/^[[:space:]]+version "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' <<< "$source")
+          source="$(content "${GITHUB_REPOSITORY}" "Casks/${cask}.rb" "${HEAD_SHA}" | base64 -d)"
+          mapfile -t versions < <(sed -nE 's/^[[:space:]]+version "([0-9]+\.[0-9]+\.[0-9]+)"$/\1/p' <<< "${source}")
           version="${versions[0]:-}"
-          [[ -n "$version" && "${#versions[@]}" = "$(jq '.targets | length' <<< "$release")" ]]
-          for candidate in "${versions[@]}"; do [[ "$candidate" = "$version" ]]; done
-          repo="kjanat/$(jq -r '.repository' <<< "$release")"
-          tag="$(jq -r '.tagPrefix' <<< "$release")$version"
+          [[ -n "${version}" && "${#versions[@]}" = "$(jq '.targets | length' <<< "${release}")" ]]
+          for candidate in "${versions[@]}"; do [[ "${candidate}" = "${version}" ]]; done
+          repo="kjanat/$(jq -r '.repository' <<< "${release}")"
+          tag="$(jq -r '.tagPrefix' <<< "${release}")${version}"
 
           additions='[]'
           while IFS=$'\t' read -r dest path; do
-            upstream="$(content "$repo" "$path" "$tag")"
-            [[ "$upstream" != "$(content "$GITHUB_REPOSITORY" "$dest" "$HEAD_SHA")" ]] || continue
-            additions="$(jq -c --arg path "$dest" --arg contents "$upstream" '. += [{ $path, $contents }]' <<< "$additions")"
-          done < <(jq -r '.vendored[] | [.local, .upstream] | @tsv' <<< "$release")
-          [[ "$additions" != '[]' ]] || exit 0
+            upstream="$(content "${repo}" "${path}" "${tag}")"
+            [[ "${upstream}" != "$(content "${GITHUB_REPOSITORY}" "${dest}" "${HEAD_SHA}")" ]] || continue
+            additions="$(jq -c --arg path "${dest}" --arg contents "${upstream}" '. += [{ $path, $contents }]' <<< "${additions}")"
+          done < <(jq -r '.vendored[] | [.local, .upstream] | @tsv' <<< "${release}")
+          [[ "${additions}" != '[]' ]] || exit 0
 
-          jq -n --arg repo "$GITHUB_REPOSITORY" --arg branch "$HEAD_REF" --arg head "$HEAD_SHA" \
-            --arg message "Sync $cask $version release files" --argjson additions "$additions" \
+          jq -n --arg repo "${GITHUB_REPOSITORY}" --arg branch "${HEAD_REF}" --arg head "${HEAD_SHA}" \
+            --arg message "Sync ${cask} ${version} release files" --argjson additions "${additions}" \
             '{query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
               variables: {input: {branch: {repositoryNameWithOwner: $repo, branchName: $branch},
                 expectedHeadOid: $head, message: {headline: $message}, fileChanges: {$additions}}}}' |
             gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid'
 
           # A commit made with GITHUB_TOKEN does not start the normal PR checks.
-          gh workflow run casks.yml --repo "$GITHUB_REPOSITORY" --ref "$HEAD_REF" -f "cask=$cask"
+          gh workflow run casks.yml --repo "${GITHUB_REPOSITORY}" --ref "${HEAD_REF}" -f "cask=${cask}"
