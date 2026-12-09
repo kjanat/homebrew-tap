@@ -16,6 +16,12 @@ on:
   pull_request:
     paths: *Paths
   workflow_dispatch:
+    inputs:
+      cask:
+        description: Cask to check
+        type: choice
+        options: [all, envctl]
+        default: all
 permissions: { contents: read }
 jobs:
   lint:

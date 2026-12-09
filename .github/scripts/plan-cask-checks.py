@@ -66,7 +66,10 @@ def make_plan(casks, paths):
 
 if __name__ == "__main__":
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-    paths = changed_paths(os.environ["GITHUB_EVENT_NAME"], event)
+    event_name = os.environ["GITHUB_EVENT_NAME"]
+    paths = changed_paths(event_name, event)
+    if event_name == "workflow_dispatch" and event.get("inputs", {}).get("cask") == "envctl":
+        paths = {"Casks/envctl.rb"}
     plan = make_plan({path.stem for path in Path("Casks").glob("*.rb")}, paths)
     with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
         for name, matrix in plan.items():
