@@ -1,6 +1,6 @@
 name: Sync cask release files
 on:
-  pull_request_target:
+  pull_request:
     branches: [master]
     types: [opened, reopened, synchronize]
     paths: [Casks/**]
