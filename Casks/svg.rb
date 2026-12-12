@@ -3,25 +3,25 @@
 cask "svg" do
   on_macos do
     on_arm do
-      version "0.6.0"
-      sha256 "c6bd7aa2a49a09f246b7781c89b800eb79bfb18628531c579605fac40997138b"
+      version "0.7.0"
+      sha256 "ca82e664e9c7c9199663d0780363a038205b48802abe4f73b1dbc8c67fdd684c"
       url "https://github.com/kjanat/svg/releases/download/v#{version}/svg-v#{version}-aarch64-apple-darwin.tar.gz"
     end
     on_intel do
-      version "0.6.0"
-      sha256 "1f70c757ee8291358af13907ab72b85ab57a493a8aac54084bc81c0f9e203e7f"
+      version "0.7.0"
+      sha256 "1e5c06ab824219bcff40967b126eee00e920d3730a1ca765dd5e0e905d9a1fdb"
       url "https://github.com/kjanat/svg/releases/download/v#{version}/svg-v#{version}-x86_64-apple-darwin.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      version "0.6.0"
-      sha256 "dab6c047d869d9f706a581bf22752b08fd4bee285d5f843eef4d51687d8d7bd4"
+      version "0.7.0"
+      sha256 "a4769b0fed804d95d4d5982895bfdb841d56037df7ce95f958b7a3ecb299ce48"
       url "https://github.com/kjanat/svg/releases/download/v#{version}/svg-v#{version}-aarch64-unknown-linux-musl.tar.gz"
     end
     on_intel do
-      version "0.6.0"
-      sha256 "eba17a181e27a2dfb09f332bd661cf3fcbc390f80914c0c58cc1c2d07693fc6f"
+      version "0.7.0"
+      sha256 "6901f716e3f21888f5d15c8c8b76c96d595ada839efa970f9064d7b84d25258d"
       url "https://github.com/kjanat/svg/releases/download/v#{version}/svg-v#{version}-x86_64-unknown-linux-musl.tar.gz"
     end
   end
