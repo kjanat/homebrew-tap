@@ -17,7 +17,13 @@ cask "rshellcheck" do
 
     executable = "rshellcheck-#{version}-#{arch}-apple-darwin/rshellcheck"
     binary executable
-    generate_completions_from_executable executable, "--completions",
+    # 2.0.0 renamed `--generate-completions SHELL` to `--completions[=SHELL]`.
+    completion_flag = if Gem::Version.new(version) >= Gem::Version.new("2.0.0")
+      "--completions"
+    else
+      "--generate-completions"
+    end
+    generate_completions_from_executable executable, completion_flag,
                                          shells: [:bash, :zsh, :fish, :pwsh]
   end
   on_linux do
@@ -34,7 +40,13 @@ cask "rshellcheck" do
 
     executable = "rshellcheck-#{version}-#{arch}-unknown-linux-musl/rshellcheck"
     binary executable
-    generate_completions_from_executable executable, "--completions",
+    # 2.0.0 renamed `--generate-completions SHELL` to `--completions[=SHELL]`.
+    completion_flag = if Gem::Version.new(version) >= Gem::Version.new("2.0.0")
+      "--completions"
+    else
+      "--generate-completions"
+    end
+    generate_completions_from_executable executable, completion_flag,
                                          shells: [:bash, :zsh, :fish, :pwsh]
   end
 

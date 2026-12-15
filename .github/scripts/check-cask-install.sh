@@ -202,7 +202,12 @@ for cask in "$@"; do
 			fi
 			;;
 		rshellcheck)
-			completion_generator=--completions
+			# 2.0.0 renamed --generate-completions to --completions.
+			if ruby -e 'exit Gem::Version.new(ARGV.fetch(0)) >= Gem::Version.new("2.0.0") ? 0 : 1' "${version}"; then
+				completion_generator=--completions
+			else
+				completion_generator=--generate-completions
+			fi
 			shells+=(powershell)
 			;;
 		shellcheck) artifacts+=("share/powershell/completions/shellcheck.ps1") ;;
