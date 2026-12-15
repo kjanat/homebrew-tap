@@ -25,7 +25,7 @@ brew trust --cask kjanat/tap/svg
 | [rshellcheck] | Lint shell scripts with a Rust port of ShellCheck       | `rshellcheck`                                   |     ✅      |
 | [runner]      | Define and run project tasks                            | `runner`, `run`                                 |     ✅      |
 | [envctl]      | Read and edit variables in environment files            | `envctl`                                        |     ✅      |
-| [svg]         | Get editor support for SVG and format or lint SVG files | `svg-language-server`, `svg-format`, `svg-lint` |     ❌      |
+| [svg]         | Get editor support for SVG and format or lint SVG files | `svg-language-server`, `svg-format`, `svg-lint` |     ✅      |
 | [fsql]        | Find and modify files with SQL                          | `fsql`                                          |     ❌      |
 
 ## Help and contributions
