@@ -56,6 +56,11 @@ cask "shellcheck" do
       overwrite: true,
     }
   end)
+  preflight_steps do
+    on_macos do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}"]
+    end
+  end
 
   caveats <<~EOS
     Homebrew installs completions for bash, zsh, and fish automatically.
