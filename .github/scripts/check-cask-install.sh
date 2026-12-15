@@ -202,7 +202,7 @@ for cask in "$@"; do
 			fi
 			;;
 		rshellcheck)
-			completion_generator=--generate-completions
+			completion_generator=--completions
 			shells+=(powershell)
 			;;
 		shellcheck) artifacts+=("share/powershell/completions/shellcheck.ps1") ;;

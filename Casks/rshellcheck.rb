@@ -17,7 +17,7 @@ cask "rshellcheck" do
 
     executable = "rshellcheck-#{version}-#{arch}-apple-darwin/rshellcheck"
     binary executable
-    generate_completions_from_executable executable, "--generate-completions",
+    generate_completions_from_executable executable, "--completions",
                                          shells: [:bash, :zsh, :fish, :pwsh]
   end
   on_linux do
@@ -34,7 +34,7 @@ cask "rshellcheck" do
 
     executable = "rshellcheck-#{version}-#{arch}-unknown-linux-musl/rshellcheck"
     binary executable
-    generate_completions_from_executable executable, "--generate-completions",
+    generate_completions_from_executable executable, "--completions",
                                          shells: [:bash, :zsh, :fish, :pwsh]
   end
 
