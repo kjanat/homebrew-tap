@@ -4,12 +4,18 @@ Prebuilt command-line tools for GitHub Actions, shell scripts, SVG, and local au
 
 ## Install a tool
 
-Replace `svg` with the cask you want from the catalog below.
+Tap and trust the tap once, then install any cask from the catalog below. Replace `svg` with the cask you want.
 
 ```sh
 brew tap kjanat/tap
-brew trust --cask kjanat/tap/svg
+brew trust --tap kjanat/tap
 brew install --cask kjanat/tap/svg
+```
+
+To trust only the casks you install, trust each one instead of the whole tap:
+
+```sh
+brew trust --cask kjanat/tap/svg
 ```
 
 | Cask          | Use it to                                               | Binaries                                        | Completions |
