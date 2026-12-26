@@ -4,10 +4,10 @@ The tap packages prebuilt tools. Report bugs in a tool to its upstream project, 
 
 ## Make a change
 
-- Edit [`Casks/`](Casks/) for tap-owned packaging. For generated casks, change the upstream release configuration.
+- Edit packaging in [`Casks/`](Casks/). Renovate updates the versions and checksums from upstream releases.
 - Update the version and SHA-256 together for each platform. Keep platform versions in sync, and update any vendored files tied to the release.
 - For a cask with vendored release files, list the local and upstream paths in [`cask-releases.json`](.github/cask-releases.json). The sync workflow uses that list on `renovate/<cask>-cask` PRs, and CI verifies the same files against the release tag.
-- See [`renovate.json`](renovate.json) for dependency automation or [release publication](docs/beepboop.md) for the publication workflow.
+- Configure release groups in [`renovate.json`](renovate.json). Keep all architectures for each cask in the same PR.
 
 ## Check your change
 

@@ -7,6 +7,18 @@
 	],
 	"releases": [
 		{
+			"name": "actionlint",
+			"repository": "actionlint",
+			"tagPrefix": "v",
+			"assetTemplate": "actionlint_{version}_{target}.tar.gz",
+			"targets": [
+				"darwin_arm64",
+				"darwin_amd64",
+				"linux_arm64",
+				"linux_amd64"
+			]
+		},
+		{
 			"name": "fsql",
 			"repository": "fsql",
 			"tagPrefix": "v",
