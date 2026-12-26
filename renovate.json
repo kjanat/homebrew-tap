@@ -115,6 +115,31 @@
 	],
 	"packageRules": [
 		{
+			"description": "Open PRs for our cask releases on discovery and squash after CI passes.",
+			"matchManagers": [
+				"custom.regex"
+			],
+			"matchFileNames": [
+				"Casks/*.rb"
+			],
+			"matchDepNames": [
+				"kjanat/*"
+			],
+			"matchJsonata": [
+				"$not(isVulnerabilityAlert = true)"
+			],
+			"schedule": [],
+			"minimumReleaseAge": null,
+			"dependencyDashboardApproval": false,
+			"prCreation": "immediate",
+			"prHourlyLimit": 0,
+			"prConcurrentLimit": 0,
+			"automerge": true,
+			"automergeType": "pr",
+			"platformAutomerge": false,
+			"automergeStrategy": "squash"
+		},
+		{
 			"matchManagers": [
 				"custom.regex"
 			],
@@ -122,8 +147,7 @@
 				"kjanat/runner"
 			],
 			"groupName": "runner cask",
-			"minimumGroupSize": 4,
-			"automerge": false
+			"minimumGroupSize": 4
 		},
 		{
 			"matchManagers": [
@@ -133,10 +157,7 @@
 				"kjanat/svg"
 			],
 			"groupName": "svg cask",
-			"minimumGroupSize": 4,
-			"automerge": true,
-			"platformAutomerge": false,
-			"automergeStrategy": "squash"
+			"minimumGroupSize": 4
 		},
 		{
 			"matchManagers": [
@@ -144,7 +165,6 @@
 			],
 			"groupName": "rshellcheck cask",
 			"minimumGroupSize": 4,
-			"automerge": false,
 			"matchDatasources": [
 				"custom.rshellcheck"
 			]
@@ -157,8 +177,7 @@
 				"kjanat/envctl"
 			],
 			"groupName": "envctl cask",
-			"minimumGroupSize": 4,
-			"automerge": false
+			"minimumGroupSize": 4
 		},
 		{
 			"matchManagers": [
@@ -168,8 +187,7 @@
 				"kjanat/fsql"
 			],
 			"groupName": "fsql cask",
-			"minimumGroupSize": 4,
-			"automerge": false
+			"minimumGroupSize": 4
 		},
 		{
 			"matchManagers": [
