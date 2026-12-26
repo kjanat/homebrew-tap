@@ -25,6 +25,19 @@
 		},
 		{
 			"customType": "regex",
+			"description": "Update kprint release assets and checksums together.",
+			"managerFilePatterns": [
+				"/^Casks/kprint\\.rb$/"
+			],
+			"matchStrings": [
+				"(?<indentation>[ \\t]+)version \"(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)\"\\r?\\n[ \\t]+sha256 \"(?<currentDigest>[a-f0-9]{64})\""
+			],
+			"depNameTemplate": "kjanat/kprint",
+			"datasourceTemplate": "github-release-attachments",
+			"versioningTemplate": "semver"
+		},
+		{
+			"customType": "regex",
 			"description": "Update svg release assets and checksums together.",
 			"managerFilePatterns": [
 				"/^Casks/svg\\.rb$/"
@@ -147,6 +160,16 @@
 				"kjanat/runner"
 			],
 			"groupName": "runner cask",
+			"minimumGroupSize": 4
+		},
+		{
+			"matchManagers": [
+				"custom.regex"
+			],
+			"matchPackageNames": [
+				"kjanat/kprint"
+			],
+			"groupName": "kprint cask",
 			"minimumGroupSize": 4
 		},
 		{

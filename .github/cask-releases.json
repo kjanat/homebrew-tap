@@ -19,6 +19,12 @@
 			]
 		},
 		{
+			"name": "kprint",
+			"repository": "kprint",
+			"tagPrefix": "",
+			"assetTemplate": "kprint-{target}.zip"
+		},
+		{
 			"name": "runner",
 			"repository": "runner",
 			"tagPrefix": "v",
