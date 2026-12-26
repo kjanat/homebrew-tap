@@ -5,13 +5,13 @@ cask "rshellcheck" do
 
   on_macos do
     on_arm do
-      version "2.0.0"
-      sha256 "55939f1db700091635aa1fe0c50587191ae15e8bba79b099eea036b3ea255eea"
+      version "2.1.0"
+      sha256 "fd93ad91a2cae57052433709575e920a102d3ebddbba0b5f10cae86d03e0710f"
       url "https://github.com/kjanat/shellcheck-rs/releases/download/rshellcheck-v#{version}/rshellcheck-#{version}-aarch64-apple-darwin.tar.gz"
     end
     on_intel do
-      version "2.0.0"
-      sha256 "b2081ebc74de9e0a976693cef2953d7c5c70fcb4677e103147892f21531167d8"
+      version "2.1.0"
+      sha256 "d0ff11c9a478a6ad3a2b19105679969e51a7c4c666e81baef54199fc0ae4beb3"
       url "https://github.com/kjanat/shellcheck-rs/releases/download/rshellcheck-v#{version}/rshellcheck-#{version}-x86_64-apple-darwin.tar.gz"
     end
 
@@ -28,13 +28,13 @@ cask "rshellcheck" do
   end
   on_linux do
     on_arm do
-      version "2.0.0"
-      sha256 "4f1e650f5ee8a2ec0d75a4357b32f6fe1305891f1a4f38e3cb524f31b6c1c5d7"
+      version "2.1.0"
+      sha256 "df9fc73c5756ae2e2c73af57fd6cb2833b141da7583b834826591ccaa0b0b47a"
       url "https://github.com/kjanat/shellcheck-rs/releases/download/rshellcheck-v#{version}/rshellcheck-#{version}-aarch64-unknown-linux-musl.tar.gz"
     end
     on_intel do
-      version "2.0.0"
-      sha256 "f3670e92d644319f10f18e9524cf77abc35d0d2a74f018f9cb00f40393792b93"
+      version "2.1.0"
+      sha256 "04764cc969f3615af8b4aa1c7f362b054dd7b11bcaf4458bcc5021cf59cf127e"
       url "https://github.com/kjanat/shellcheck-rs/releases/download/rshellcheck-v#{version}/rshellcheck-#{version}-x86_64-unknown-linux-musl.tar.gz"
     end
 
