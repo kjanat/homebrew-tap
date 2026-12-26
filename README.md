@@ -26,6 +26,7 @@ brew trust --cask kjanat/tap/svg
 | [runner]      | Define and run project tasks                            | `runner`, `run`                                 |     ✅      |
 | [envctl]      | Read and edit variables in environment files            | `envctl`                                        |     ✅      |
 | [svg]         | Get editor support for SVG and format or lint SVG files | `svg-language-server`, `svg-format`, `svg-lint` |     ✅      |
+| [kprint]      | Format code and check formatting in CI                  | `kprint`                                        |     ✅      |
 | [fsql]        | Find and modify files with SQL                          | `fsql`                                          |     ❌      |
 
 ## Help and contributions
@@ -38,5 +39,6 @@ Use the project links in the catalog for help with a tool. Report installation o
 [svg]: https://github.com/kjanat/svg
 [rshellcheck]: https://github.com/kjanat/shellcheck-rs
 [envctl]: https://github.com/kjanat/envctl
+[kprint]: https://github.com/kjanat/kprint
 [fsql]: https://github.com/kjanat/fsql
 [tap’s issue tracker]: https://github.com/kjanat/homebrew-tap/issues

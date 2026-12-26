@@ -194,7 +194,7 @@ for cask in "$@"; do
 			artifacts+=("share/man/man1/actionlint.1")
 			shells+=(pwsh)
 			;;
-		runner | envctl)
+		runner | envctl | kprint)
 			completion_generator=completions
 			shells+=(pwsh)
 			if [[ ${cask} == envctl ]]; then
