@@ -10,6 +10,21 @@
 	"customManagers": [
 		{
 			"customType": "regex",
+			"description": "Update actionlint release assets and checksums together.",
+			"managerFilePatterns": [
+				"/^Casks/actionlint\\.rb$/"
+			],
+			"matchStrings": [
+				"(?<indentation>[ \\t]+)version \"(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)\"\\r?\\n[ \\t]+sha256 \"(?<currentDigest>[a-f0-9]{64})\""
+			],
+			"depNameTemplate": "kjanat/actionlint",
+			"datasourceTemplate": "github-release-attachments",
+			"versioningTemplate": "semver",
+			"currentValueTemplate": "v{{{version}}}",
+			"autoReplaceStringTemplate": "{{{indentation}}}version \"{{{replace '^v' '' newValue}}}\"\n{{{indentation}}}sha256 \"{{{newDigest}}}\""
+		},
+		{
+			"customType": "regex",
 			"description": "Update runner release assets and checksums together.",
 			"managerFilePatterns": [
 				"/^Casks/runner\\.rb$/"
@@ -151,6 +166,16 @@
 			"automergeType": "pr",
 			"platformAutomerge": false,
 			"automergeStrategy": "squash"
+		},
+		{
+			"matchManagers": [
+				"custom.regex"
+			],
+			"matchPackageNames": [
+				"kjanat/actionlint"
+			],
+			"groupName": "actionlint cask",
+			"minimumGroupSize": 4
 		},
 		{
 			"matchManagers": [
